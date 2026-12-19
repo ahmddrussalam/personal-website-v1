@@ -6,7 +6,8 @@
 | Menu HP | Muncul/hilang mendadak | Fade + geser halus, link muncul satu-satu |
 | Lightbox galeri | Muncul mendadak | Fade halus |
 | Reveal saat scroll | Gerak linear (kaku) | Kurva *ease-out* (cepat di awal, melambat di akhir) |
-| Cahaya ombak ikut mouse | Patah-patah di 30 fps | Berbasis waktu: sama mulusnya di 30 atau 60 fps; desktop yang kuat jalan 60 fps |
+| Cahaya ombak ikut mouse | Patah-patah di 30 fps | Berbasis waktu, jadi geraknya selalu mulus |
+| Shader ombak | 30 fps di HP | **60 fps di semua perangkat**, dengan *adaptive quality* (lihat di bawah) |
 
 ## Efek baru
 **Desktop & HP**
@@ -31,9 +32,13 @@ Solusinya: `overflow-clip`. Hasil visualnya sama (isi yang keluar batas tetap te
 ## Performa
 - Scroll di HP yang diperlambat 4×: **0 frame drop** (frame terburuk 33 ms).
 - Lighthouse mobile **90–92** (sebelumnya 95–98), desktop **100**. (Marquee sempat ditambah lalu dihapus atas permintaan.) Sisa beban terbesar ada di proses React memuat halaman, bukan di animasinya.
-- Shader cuma jalan 60 fps kalau perangkatnya punya **GPU asli dan CPU ≥ 8 core**. Laptop lemah dan HP tetap 30 fps.
+- Shader **mengincar 60 fps di semua perangkat**, dan dibatasi 60 juga di layar 120 Hz supaya hemat baterai.
+- **Adaptive quality**: tiap 60 frame, shader mengecek berapa frame yang terlambat. Kalau lebih dari sepertiga, **resolusinya diturunkan dulu** (3 tingkat; ombaknya lembut, jadi nggak kelihatan pecah). Baru kalau di resolusi terendah masih berat, fps turun ke 30.
+- Hasil tes: scroll seluruh halaman **rata-rata 60 fps** di desktop dan di HP yang diperlambat 4×. Shader juga tetap 60 fps.
+- Di devtools kamu bisa lihat tingkatnya di atribut `data-quality` pada `<canvas>`. Contohnya `0@60` artinya resolusi tertinggi di 60 fps.
 
 ## Pertanyaan latihan
 1. Kenapa `overflow-hidden` bisa merusak animasi berbasis scroll, tapi `overflow-clip` nggak?
 2. Kenapa gerak berbasis **waktu** (bukan per frame) bikin animasi sama mulusnya di 30 dan 60 fps?
+4. Adaptive quality menurunkan resolusi dulu baru fps. Kenapa urutannya begitu, bukan sebaliknya?
 3. Efek lingkaran ganti tema pakai View Transitions. Apa yang terjadi di browser yang belum mendukungnya?

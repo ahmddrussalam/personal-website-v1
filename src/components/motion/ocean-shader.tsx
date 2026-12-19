@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  *
  * Performance rules:
  * - draws at a fraction of screen resolution (the picture is soft anyway)
- * - 60 fps on capable desktops, 30 fps on phones and weaker machines (the water is slow)
+ * - aims for 60 fps everywhere; lowers resolution first, then frame rate, if a device struggles
  * - the light follows the mouse on desktop; on phones it drifts by itself and
  *   glides to wherever you tap
  * - pauses when the hero is off screen or the tab is hidden
@@ -153,14 +153,40 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
 
     const touch = matchMedia("(pointer: coarse)").matches;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const scale = touch ? 0.35 : 0.5;
-    // 60 fps only on a desktop with a real GPU and a decent CPU; 30 fps everywhere else.
-    // Software rendering (no GPU) shows up as "SwiftShader" or "llvmpipe".
+    // Adaptive quality: always aim for 60 fps. If frames arrive late, first lower
+    // the resolution (the water is soft, so it barely shows), and only if the
+    // lowest resolution is still too slow, fall back to 30 fps.
+    // Software rendering (no GPU: "SwiftShader", "llvmpipe") starts at the lowest resolution.
     const info = gl.getExtension("WEBGL_debug_renderer_info");
     const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
     const softwareGl = /swiftshader|llvmpipe|software/i.test(renderer);
-    const strong = !touch && !softwareGl && (navigator.hardwareConcurrency ?? 4) >= 8;
-    const frameMs = strong ? 1000 / 60 : 1000 / 30;
+    const levels = touch ? [0.35, 0.27, 0.2] : [0.5, 0.38, 0.28];
+    let level = softwareGl ? levels.length - 1 : 0;
+    let scale = levels[level];
+    let frameMs = 1000 / 60;
+    const stats = { frames: 0, late: 0 };
+    // Visible in devtools: "<resolution level>@<fps cap>", e.g. "0@60".
+    const mark = () => (canvas.dataset.quality = `${level}@${Math.round(1000 / frameMs)}`);
+    mark();
+
+    const adapt = (interval: number) => {
+      if (interval > 250) return; // tab was hidden or paused; not a slow frame
+      stats.frames++;
+      if (interval > frameMs * 1.45) stats.late++;
+      if (stats.frames < 60) return;
+      const struggling = stats.late > 20; // a third of the frames came late
+      stats.frames = 0;
+      stats.late = 0;
+      if (!struggling) return;
+      if (level < levels.length - 1) {
+        level++;
+        scale = levels[level];
+        resize();
+      } else {
+        frameMs = 1000 / 30;
+      }
+      mark();
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -204,13 +230,16 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < frameMs) return;
+      // The 2 ms slack keeps 60 fps exact on 120 Hz screens (every other frame).
+      if (now - last < frameMs - 2) return;
+      if (last) adapt(now - last);
       last = now;
       draw(now);
     };
 
     const play = () => {
       cancelAnimationFrame(raf);
+      last = 0;
       resize();
       if (reduced.matches) draw(performance.now());
       else if (visible && !document.hidden) raf = requestAnimationFrame(loop);
