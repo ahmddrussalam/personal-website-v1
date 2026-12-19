@@ -21,7 +21,7 @@ export function ChallengeSection({ locale, dict }: Props) {
             <li key={number} className="col-span-2 sm:col-span-1">
               <Link
                 href={`/${locale}/work/${app.slug}`}
-                className="flex h-full min-h-36 sm:min-h-44 flex-col justify-between gap-6 rounded-md border border-accent/60 bg-surface p-5 transition-colors hover:border-accent"
+                className="press flex h-full min-h-36 sm:min-h-44 flex-col justify-between gap-6 rounded-md border border-accent/60 bg-surface p-5 transition-colors hover:border-accent"
               >
                 <span className="flex items-center justify-between font-mono text-xs text-muted">
                   {number}

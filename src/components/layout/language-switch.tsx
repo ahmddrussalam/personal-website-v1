@@ -22,7 +22,7 @@ export function LanguageSwitch({ locale, label, switchTo, className = "" }: Prop
         document.cookie = `${LOCALE_COOKIE}=${other}; path=/; max-age=31536000; SameSite=Lax`;
       }}
       title={label}
-      className={`inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong/70 px-4 font-mono text-[13px] tracking-wide transition-colors hover:border-ink-soft ${className}`}
+      className={`press inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong/70 px-4 font-mono text-[13px] tracking-wide transition-colors hover:border-ink-soft ${className}`}
     >
       {/* The visible "EN / ID" is part of the accessible name, so voice control ("click EN ID") works. */}
       <span className={locale === "en" ? "text-ink" : "text-muted"}>EN</span>

@@ -46,6 +46,8 @@ export function Header({ locale, dict }: Props) {
           />
         </div>
       </div>
+      {/* Reading progress: fills as you scroll (CSS only). */}
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-px bg-accent" />
     </header>
   );
 }

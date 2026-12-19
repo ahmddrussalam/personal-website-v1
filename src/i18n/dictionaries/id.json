@@ -110,7 +110,14 @@
       "title": "Yuk bikin sesuatu.",
       "body": "Terbuka buat posisi junior, magang, dan kerja freelance. Atau sekadar nyapa juga boleh. Semua pesan aku baca.",
       "or": "Lebih suka email?"
-    }
+    },
+    "marquee": [
+      "Rilis aplikasi nyata",
+      "Belajar di depan umum",
+      "5 aplikasi sebelum kuliah",
+      "Pahami tiap baris",
+      "Dibuat di Jambi"
+    ]
   },
   "form": {
     "name": "Nama",

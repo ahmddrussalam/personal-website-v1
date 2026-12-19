@@ -7,7 +7,9 @@ import { useEffect, useRef } from "react";
  *
  * Performance rules:
  * - draws at a fraction of screen resolution (the picture is soft anyway)
- * - 30 fps: the water moves slowly, so more frames would only cost battery
+ * - 60 fps on capable desktops, 30 fps on phones and weaker machines (the water is slow)
+ * - the light follows the mouse on desktop; on phones it drifts by itself and
+ *   glides to wherever you tap
  * - pauses when the hero is off screen or the tab is hidden
  * - with reduced motion: one still frame, no loop
  * - starts only once the browser is idle, so it never competes with the first paint
@@ -152,7 +154,13 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
     const touch = matchMedia("(pointer: coarse)").matches;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const scale = touch ? 0.35 : 0.5;
-    const frameMs = 1000 / 30;
+    // 60 fps only on a desktop with a real GPU and a decent CPU; 30 fps everywhere else.
+    // Software rendering (no GPU) shows up as "SwiftShader" or "llvmpipe".
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    const softwareGl = /swiftshader|llvmpipe|software/i.test(renderer);
+    const strong = !touch && !softwareGl && (navigator.hardwareConcurrency ?? 4) >= 8;
+    const frameMs = strong ? 1000 / 60 : 1000 / 30;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -172,9 +180,22 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
     let last = 0;
     let visible = true;
 
+    let prev = performance.now();
+    let lastTap = -Infinity;
+
     const draw = (now: number) => {
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      const dt = Math.min(now - prev, 100);
+      prev = now;
+      // On phones, the light wanders slowly unless the visitor tapped recently.
+      if (touch && now - lastTap > 4000) {
+        const t = (now - start) / 1000;
+        pointer.tx = 0.55 + 0.3 * Math.sin(t * 0.21);
+        pointer.ty = 0.3 + 0.18 * Math.sin(t * 0.33 + 1.2);
+      }
+      // Time-based easing: the same glide at 30 or 60 fps.
+      const k = 1 - Math.exp(-dt / (touch ? 600 : 260));
+      pointer.x += (pointer.tx - pointer.x) * k;
+      pointer.y += (pointer.ty - pointer.y) * k;
       gl.uniform1f(uTime, reduced.matches ? 12 : (now - start) / 1000);
       gl.uniform2f(uPointer, pointer.x, pointer.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -196,6 +217,7 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
     };
 
     const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") lastTap = performance.now();
       const rect = canvas.getBoundingClientRect();
       pointer.tx = (e.clientX - rect.left) / rect.width;
       pointer.ty = 1 - (e.clientY - rect.top) / rect.height;
@@ -222,7 +244,8 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
 
     document.addEventListener("visibilitychange", play);
     reduced.addEventListener("change", play);
-    if (!touch) window.addEventListener("pointermove", onPointer, { passive: true });
+    if (touch) window.addEventListener("pointerdown", onPointer, { passive: true });
+    else window.addEventListener("pointermove", onPointer, { passive: true });
     play();
 
     return () => {
@@ -233,6 +256,7 @@ function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
       document.removeEventListener("visibilitychange", play);
       reduced.removeEventListener("change", play);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }

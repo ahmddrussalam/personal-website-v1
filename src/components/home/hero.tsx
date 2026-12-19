@@ -16,7 +16,7 @@ export function Hero({ locale, dict }: Props) {
     .replace("{total}", String(challengeTotal));
 
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section aria-labelledby="hero-title" className="relative overflow-clip">
       {/* Soft glow: the fallback while WebGL loads, or if it isn't available. */}
       <div
         aria-hidden="true"
@@ -27,7 +27,7 @@ export function Hero({ locale, dict }: Props) {
       {/* Fades the water into the page so the next section starts without a hard edge. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
 
-      <Container className="relative grid min-h-[calc(100dvh-4.5rem)] grid-cols-1 content-end gap-14 pt-16 pb-14 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-16">
+      <Container className="hero-parallax relative grid min-h-[calc(100dvh-4.5rem)] grid-cols-1 content-end gap-14 pt-16 pb-14 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-16">
         <div className="flex flex-col gap-7 lg:col-span-8">
           <p className="rise font-mono text-xs tracking-[0.12em] text-muted uppercase sm:text-[13px]">{t.eyebrow}</p>
 
@@ -46,7 +46,7 @@ export function Hero({ locale, dict }: Props) {
             <Magnetic>
               <Link
                 href={`/${locale}/work`}
-                className="inline-flex h-13 items-center rounded-full bg-ink px-7 text-base font-semibold text-bg transition-opacity hover:opacity-90"
+                className="press inline-flex h-13 items-center rounded-full bg-ink px-7 text-base font-semibold text-bg transition-opacity hover:opacity-90"
               >
                 {t.ctaWork}
               </Link>
@@ -54,7 +54,7 @@ export function Hero({ locale, dict }: Props) {
             <Magnetic>
               <Link
                 href={`/${locale}#contact`}
-                className="inline-flex h-13 items-center rounded-full border border-line-strong bg-bg/40 px-7 text-base backdrop-blur-sm transition-colors hover:border-ink-soft"
+                className="press inline-flex h-13 items-center rounded-full border border-line-strong bg-bg/40 px-7 text-base backdrop-blur-sm transition-colors hover:border-ink-soft"
               >
                 {t.ctaContact}
               </Link>

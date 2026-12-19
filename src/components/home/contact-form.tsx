@@ -110,7 +110,7 @@ export function ContactForm({ formId, email, t }: Props) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex h-13 items-center justify-center gap-3 rounded-full bg-ink px-8 font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+          className="press inline-flex h-13 items-center justify-center gap-3 rounded-full bg-ink px-8 font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
         >
           {status === "sending" ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 animate-spin" fill="none" stroke="currentColor" strokeWidth="2">

@@ -44,7 +44,7 @@ export function MobileMenu({ locale, labels, openLabel, closeLabel, language, em
         onClick={open}
         aria-label={openLabel}
         aria-haspopup="dialog"
-        className="grid size-11 place-items-center rounded-full border border-line-strong/70 lg:hidden"
+        className="press grid size-11 place-items-center rounded-full border border-line-strong/70 lg:hidden"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <path d="M4 8h16M4 16h16" />
@@ -56,7 +56,7 @@ export function MobileMenu({ locale, labels, openLabel, closeLabel, language, em
         onClose={() => {
           document.documentElement.style.overflow = "";
         }}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-ink backdrop:bg-transparent open:flex open:flex-col"
+        className="dialog-fade m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-ink backdrop:bg-transparent open:flex open:flex-col"
       >
         <div className="flex items-center justify-between px-5 py-4 sm:px-8">
           <span className="font-mono text-[15px]">
@@ -81,7 +81,7 @@ export function MobileMenu({ locale, labels, openLabel, closeLabel, language, em
             labels={labels}
             onNavigate={close}
             className="flex flex-col gap-1"
-            linkClassName="block py-2 font-serif text-[clamp(2.5rem,11vw,4rem)] leading-[1.05] text-ink-soft"
+            linkClassName="menu-link block py-2 font-serif text-[clamp(2.5rem,11vw,4rem)] leading-[1.05] text-ink-soft"
           />
         </nav>
 

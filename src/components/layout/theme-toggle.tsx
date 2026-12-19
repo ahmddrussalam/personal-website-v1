@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, type MouseEvent } from "react";
 
 type Props = { toLight: string; toDark: string };
 
@@ -23,8 +23,7 @@ export function ThemeToggle({ toLight, toDark }: Props) {
     document.documentElement.classList.add("theme-ready");
   }, []);
 
-  function toggle() {
-    const next = currentTheme() === "dark" ? "light" : "dark";
+  function apply(next: "light" | "dark") {
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
@@ -33,11 +32,40 @@ export function ThemeToggle({ toLight, toDark }: Props) {
     }
   }
 
+  /**
+   * The new theme spreads out in a circle from the button.
+   * Uses the View Transitions API; without it (or with reduced motion) the switch is instant.
+   */
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply(next);
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(() => apply(next));
+    transition.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {});
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
+  }
+
   return (
     <button
       type="button"
       onClick={toggle}
-      className="group grid size-11 place-items-center rounded-full border border-line-strong/70 text-ink transition-colors hover:border-ink-soft"
+      className="press group grid size-11 place-items-center rounded-full border border-line-strong/70 text-ink transition-colors hover:border-ink-soft"
     >
       <span className="sr-only in-data-[theme=light]:hidden">{toLight}</span>
       <span className="sr-only hidden in-data-[theme=light]:inline">{toDark}</span>

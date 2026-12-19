@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { Tilt } from "@/components/motion/tilt";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Tag } from "@/components/ui/tag";
 import type { Project } from "@/content/projects";
@@ -32,12 +33,13 @@ export function ProjectCard({
 
   return (
     <article className="reveal grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-6">
+      <Tilt className={`lg:col-span-7 ${reversed ? "lg:order-2 lg:col-start-6" : ""}`}>
       <Link
         href={caseStudy}
         tabIndex={-1}
         aria-hidden="true"
         data-cursor={t.view}
-        className={`group block overflow-hidden rounded-md border border-line bg-surface lg:col-span-7 ${reversed ? "lg:order-2 lg:col-start-6" : ""}`}
+        className="reveal-media press group block overflow-hidden rounded-md border border-line bg-surface"
       >
         <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
         <div>
@@ -62,6 +64,7 @@ export function ProjectCard({
         </div>
         </ViewTransition>
       </Link>
+      </Tilt>
 
       <div className={`flex flex-col gap-5 lg:col-span-5 ${reversed ? "lg:order-1 lg:col-start-1 lg:pr-10" : "lg:pl-10"}`}>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.08em] text-muted uppercase">

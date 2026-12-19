@@ -15,7 +15,7 @@ export function PostList({ posts, locale, headingLevel = "h2" }: Props) {
         <li key={post.slug} className="reveal border-b border-line">
           <Link
             href={`/${locale}/devlog/${post.slug}`}
-            className="group grid grid-cols-1 gap-3 py-8 lg:grid-cols-12 lg:gap-6"
+            className="press group grid grid-cols-1 gap-3 py-8 lg:grid-cols-12 lg:gap-6"
           >
             <time dateTime={post.date} className="font-mono text-xs tracking-[0.08em] text-muted uppercase lg:col-span-3 lg:pt-2">
               {formatDate(post.date, locale)}

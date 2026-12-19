@@ -94,7 +94,7 @@ export function Gallery({ photos, placeholders, locale, t }: Props) {
         onKeyDown={onKeyDown}
         onClose={() => lockPageScroll(false)}
         aria-label={pick(photo.alt, locale)}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-ink backdrop:bg-black/60 open:flex open:flex-col"
+        className="dialog-fade m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-ink backdrop:bg-black/60 open:flex open:flex-col"
       >
         <div className="flex items-center justify-between px-5 py-4 sm:px-8">
           <p className="font-mono text-xs text-muted" aria-live="polite">{counter}</p>

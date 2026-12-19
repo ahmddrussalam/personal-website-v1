@@ -143,15 +143,48 @@
   }
 }
 
-/* Reveal on scroll, driven by CSS alone. Browsers without scroll-driven
- * animations show the content right away. */
+/* Scroll-driven effects, CSS only (no JavaScript, nothing to slow the page).
+ * Browsers without scroll-driven animations simply show everything. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Blocks drift up and fade in as they enter the screen. */
     .reveal {
-      animation: reveal linear both;
+      animation: reveal cubic-bezier(0.2, 0.7, 0.2, 1) both;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 70%;
     }
+    /* Big headings rise from behind an invisible line, like a curtain. */
+    .reveal-title {
+      animation: reveal-title cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    /* Project screenshots open up from a smaller frame. */
+    .reveal-media {
+      animation: reveal-media cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    /* The hero sinks back and fades as you scroll past it. */
+    .hero-parallax {
+      animation: hero-away linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    /* Thin progress line under the header. */
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+.scroll-progress {
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
   }
 }
 @keyframes reveal {
@@ -159,6 +192,97 @@
     opacity: 0;
     translate: 0 2.5rem;
   }
+}
+@keyframes reveal-title {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+  }
+}
+@keyframes reveal-media {
+  from {
+    clip-path: inset(7% 7% 7% 7% round 14px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+@keyframes hero-away {
+  to {
+    translate: 0 -14vh;
+    opacity: 0;
+  }
+}
+@keyframes grow-x {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Marquee band: two copies slide left forever; hovering pauses it. */
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Menu and lightbox ease in and out instead of popping.
+ * @starting-style gives the "before opening" look; allow-discrete keeps the
+ * dialog visible while it fades out. Older browsers just open instantly. */
+.dialog-fade {
+  opacity: 0;
+  transition:
+    opacity 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+  translate: 0 -0.75rem;
+}
+.dialog-fade[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .dialog-fade[open] {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
+}
+/* Menu links arrive one after another. */
+.dialog-fade[open] .menu-link {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.dialog-fade[open] li:nth-child(2) .menu-link { animation-delay: 40ms; }
+.dialog-fade[open] li:nth-child(3) .menu-link { animation-delay: 80ms; }
+.dialog-fade[open] li:nth-child(4) .menu-link { animation-delay: 120ms; }
+.dialog-fade[open] li:nth-child(5) .menu-link { animation-delay: 160ms; }
+.dialog-fade[open] li:nth-child(6) .menu-link { animation-delay: 200ms; }
+
+/* Touch screens: buttons and cards dip slightly under the finger. */
+.press {
+  transition: scale 0.18s ease;
+}
+@media (hover: none) {
+  .press:active {
+    scale: 0.97;
+  }
+}
+
+/* During the theme switch the whole page (header included) is revealed in one
+ * circle, so the header joins the root snapshot for that moment. */
+.theme-switching header {
+  view-transition-name: none !important;
 }
 
 /* Cursor ring (desktop only, see cursor.tsx). */
@@ -253,8 +377,13 @@
     animation-delay: 0s !important;
   }
   .rise,
-  [data-intro] .rise {
+  [data-intro] .rise,
+  .marquee-track,
+  .dialog-fade[open] .menu-link {
     animation: none;
+  }
+  .scroll-progress {
+    display: none;
   }
   [data-intro] .intro {
     display: none;
