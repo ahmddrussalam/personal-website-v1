@@ -1,0 +1,34 @@
+Waktu nge-test halaman case study di website ini, aku buka URL yang harusnya nggak ada: `/id/work/ngasal`. Halamannya bener nampilin "Halamannya nyasar nih." Tapi hasil test-ku bilang hal lain: **status 200**.
+
+## Apa itu status code
+
+Tiap kali browser minta halaman ke server, server jawab pakai sebuah angka sebelum ngirim isinya. Anggap aja itu kata pertama dari sebuah balasan:
+
+- `200`: ini halamannya, aman.
+- `301` atau `307`: udah pindah, ke sana aja.
+- `404`: itu nggak ada.
+- `500`: aku lagi rusak.
+
+Manusia cuma lihat halamannya. Tapi mesin pencari, pengecek link, dan analytics baca angkanya. Halaman yang nggak ada tapi jawab `200` disebut **soft 404**: buat manusia kelihatan error, buat mesin kelihatan halaman beneran.
+
+## Kenapa bisa terjadi
+
+Template awal Next.js 16 nyalain fitur namanya **Cache Components**. Fitur ini langsung ngirim bagian luar halaman (shell), terus sisanya dikirim belakangan. Bagus buat halaman yang datanya berubah-ubah, karena orang langsung lihat sesuatu.
+
+Masalahnya: begitu shell terkirim, status code-nya udah terkunci di `200`. Pas halamannya baru sadar project-nya nggak ada, udah telat buat ganti. Next.js nambahin tag `noindex` biar mesin pencari nggak nyimpen halaman itu, tapi statusnya tetap `200`. Ini perilaku yang memang didokumentasikan, bukan bug.
+
+## Perbaikannya
+
+Website ini nggak punya data yang berubah-ubah. Semua halaman dibuat duluan waktu build. Jadi fitur itu nggak ngasih manfaat apa-apa, malah bikin status code-nya salah. Aku matiin, terus aku kasih tahu route case study kalau yang ada cuma project yang dia kenal:
+
+```ts
+export const dynamicParams = false;
+```
+
+Sekarang `/id/work/ngasal` jawab `404`.
+
+## Yang aku ambil
+
+> Setting bawaan template itu keputusan orang lain. Pahami dulu sebelum kamu pertahankan.
+
+Dan: test apa yang dilihat mesin, bukan cuma apa yang dilihat manusia.

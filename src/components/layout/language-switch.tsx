@@ -18,16 +18,19 @@ export function LanguageSwitch({ locale, label, switchTo, className = "" }: Prop
       // No prefetch: the switch is rarely used, and prefetching a 404 page loops in Next 16.
       prefetch={false}
       hrefLang={other}
-      lang={other}
       onClick={() => {
         document.cookie = `${LOCALE_COOKIE}=${other}; path=/; max-age=31536000; SameSite=Lax`;
       }}
-      aria-label={`${label}: ${switchTo}`}
+      title={label}
       className={`inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong/70 px-4 font-mono text-[13px] tracking-wide transition-colors hover:border-ink-soft ${className}`}
     >
-      <span aria-hidden="true" className={locale === "en" ? "text-ink" : "text-muted"}>EN</span>
-      <span aria-hidden="true" className="text-muted">/</span>
-      <span aria-hidden="true" className={locale === "id" ? "text-ink" : "text-muted"}>ID</span>
+      {/* The visible "EN / ID" is part of the accessible name, so voice control ("click EN ID") works. */}
+      <span className={locale === "en" ? "text-ink" : "text-muted"}>EN</span>
+      <span className="text-muted">/</span>
+      <span className={locale === "id" ? "text-ink" : "text-muted"}>ID</span>
+      <span className="sr-only" lang={other}>
+        : {switchTo}
+      </span>
     </Link>
   );
 }

@@ -12,7 +12,7 @@ export function WorkflowSection({ locale, dict }: Props) {
   return (
     <Section id="workflow" aria-labelledby="workflow-title">
       <SectionHeader id="workflow-title" index="04" label={t.label} title={t.title} intro={t.intro} />
-      <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+      <ol className="reveal grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         {workflow.map((step, i) => (
           <li
             key={step.title.en}

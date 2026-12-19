@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Tag } from "@/components/ui/tag";
 import type { Project } from "@/content/projects";
@@ -10,19 +11,36 @@ import { pick } from "@/i18n/localized";
 const imageClass =
   "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]";
 
-export function ProjectCard({ project, locale, dict, index }: { project: Project; locale: Locale; dict: Dictionary; index: number }) {
+export function ProjectCard({
+  project,
+  locale,
+  dict,
+  index,
+  headingLevel = "h3",
+}: {
+  project: Project;
+  locale: Locale;
+  dict: Dictionary;
+  index: number;
+  /** h3 under a section heading (home), h2 directly under the page title (/work). */
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   const t = dict.home.work;
   const reversed = index % 2 === 1;
   const caseStudy = `/${locale}/work/${project.slug}`;
 
   return (
-    <article className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-6">
+    <article className="reveal grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-6">
       <Link
         href={caseStudy}
         tabIndex={-1}
         aria-hidden="true"
+        data-cursor={t.view}
         className={`group block overflow-hidden rounded-md border border-line bg-surface lg:col-span-7 ${reversed ? "lg:order-2 lg:col-start-6" : ""}`}
       >
+        <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+        <div>
         <Image
           src={project.cover.src}
           width={project.cover.width}
@@ -41,6 +59,8 @@ export function ProjectCard({ project, locale, dict, index }: { project: Project
             className={`${imageClass} hidden in-data-[theme=light]:block`}
           />
         ) : null}
+        </div>
+        </ViewTransition>
       </Link>
 
       <div className={`flex flex-col gap-5 lg:col-span-5 ${reversed ? "lg:order-1 lg:col-start-1 lg:pr-10" : "lg:pl-10"}`}>
@@ -55,11 +75,11 @@ export function ProjectCard({ project, locale, dict, index }: { project: Project
             </>
           ) : null}
         </p>
-        <h3 className="font-serif text-5xl leading-none sm:text-6xl">
-          <Link href={caseStudy} className="transition-colors hover:text-accent">
+        <Heading className="font-serif text-5xl leading-none sm:text-6xl">
+          <Link href={caseStudy} transitionTypes={["nav-forward"]} className="transition-colors hover:text-accent">
             {project.name}
           </Link>
-        </h3>
+        </Heading>
         <p className="text-[17px] leading-relaxed text-ink-soft">{pick(project.summary, locale)}</p>
         {project.honesty ? (
           <p className="border-l border-accent pl-4 text-sm leading-relaxed text-muted">{pick(project.honesty, locale)}</p>

@@ -38,7 +38,6 @@
     "latestDescription": "store & finance app"
   },
   "pages": {
-    "inProgress": "This page is being built. Check back soon.",
     "work": {
       "title": "Work",
       "intro": "Projects I've built, what they do, and what I learned making them."
@@ -76,7 +75,8 @@
       "code": "Source code",
       "caseStudy": "Read the case study",
       "challengeBadge": "5 Apps Challenge",
-      "stack": "Tech stack"
+      "stack": "Tech stack",
+      "view": "View"
     },
     "challenge": {
       "label": "The 5 Apps Challenge",
@@ -141,5 +141,35 @@
     "gallery": "Screens",
     "next": "Next project",
     "noLive": "Code only"
+  },
+  "devlog": {
+    "label": "Devlog",
+    "title": "Notes from the build.",
+    "intro": "Short write-ups of what I'm learning, mistakes included.",
+    "all": "All posts",
+    "back": "All posts",
+    "empty": "The first posts are on their way.",
+    "published": "Published"
+  },
+  "aboutPage": {
+    "journey": "Journey so far",
+    "principles": "What I believe",
+    "cta": "Want to work together?",
+    "ctaLink": "Get in touch",
+    "beyond": "See life beyond code"
+  },
+  "beyond": {
+    "gallery": "Gallery",
+    "galleryIntro": "Places and moments I've caught on camera.",
+    "placeholder": "Photo coming soon",
+    "inspirations": "People who keep me going",
+    "inspirationsIntro": "In my own words, not exact quotes.",
+    "littleThings": "A few little things",
+    "open": "Open photo",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{current} of {total}",
+    "source": "Official channel"
   }
 }

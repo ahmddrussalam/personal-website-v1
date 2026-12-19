@@ -21,9 +21,9 @@ export function Header({ locale, dict }: Props) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
+    <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
       <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12 xl:px-18">
-        <Link href={`/${locale}`} className="font-mono text-[15px] tracking-[0.02em]" aria-label={`${site.name}, ${dict.nav.home}`}>
+        <Link href={`/${locale}`} className="font-mono text-[15px] tracking-[0.02em]" aria-label={`${site.handle}, ${dict.nav.home}`}>
           {site.handle}
           <span className="text-accent">.</span>
         </Link>
