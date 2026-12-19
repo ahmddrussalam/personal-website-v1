@@ -3,7 +3,6 @@ import { ChallengeSection } from "@/components/home/challenge-section";
 import { ContactSection } from "@/components/home/contact-section";
 import { DevlogSection } from "@/components/home/devlog-section";
 import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
 import { SkillsSection } from "@/components/home/skills-section";
 import { WorkSection } from "@/components/home/work-section";
 import { WorkflowSection } from "@/components/home/workflow-section";
@@ -34,7 +33,6 @@ export default async function HomePage() {
     <>
       <Hero locale={locale} dict={dict} />
       <WorkSection locale={locale} dict={dict} />
-      <Marquee dict={dict} />
       <ChallengeSection locale={locale} dict={dict} />
       <AboutSection locale={locale} dict={dict} />
       <WorkflowSection locale={locale} dict={dict} />

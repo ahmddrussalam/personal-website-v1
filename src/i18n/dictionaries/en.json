@@ -110,14 +110,7 @@
       "title": "Let's build something.",
       "body": "Open to junior roles, internships and freelance work. Or just say hi. I read every message.",
       "or": "Prefer email?"
-    },
-    "marquee": [
-      "Shipping real apps",
-      "Learning in public",
-      "5 apps before university",
-      "Understand every line",
-      "Made in Jambi"
-    ]
+    }
   },
   "form": {
     "name": "Name",

@@ -224,19 +224,6 @@
   }
 }
 
-/* Marquee band: two copies slide left forever; hovering pauses it. */
-.marquee-track {
-  animation: marquee 48s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    translate: -50% 0;
-  }
-}
-
 /* Menu and lightbox ease in and out instead of popping.
  * @starting-style gives the "before opening" look; allow-discrete keeps the
  * dialog visible while it fades out. Older browsers just open instantly. */
@@ -378,7 +365,6 @@
   }
   .rise,
   [data-intro] .rise,
-  .marquee-track,
   .dialog-fade[open] .menu-link {
     animation: none;
   }

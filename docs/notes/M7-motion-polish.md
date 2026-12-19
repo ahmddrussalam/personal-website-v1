@@ -14,7 +14,6 @@
 - **Hero memudar dan tenggelam** pelan saat kamu scroll melewatinya (parallax).
 - **Judul section muncul seperti ditarik tirai** dari bawah garis.
 - **Screenshot project terbuka** dari bingkai kecil saat masuk layar.
-- **Marquee**: pita kalimat yang bergerak pelan di antara section (berhenti saat di-hover).
 - **Ganti tema dengan lingkaran** yang menyebar dari tombol ☀/☾.
 
 **Khusus desktop**: kartu project **miring 3D** sedikit mengikuti mouse.
@@ -31,7 +30,7 @@ Solusinya: `overflow-clip`. Hasil visualnya sama (isi yang keluar batas tetap te
 
 ## Performa
 - Scroll di HP yang diperlambat 4×: **0 frame drop** (frame terburuk 33 ms).
-- Lighthouse mobile **90–92** (sebelumnya 95–98), desktop **100**. Sisa beban terbesar ada di proses React memuat halaman, bukan di animasinya.
+- Lighthouse mobile **90–92** (sebelumnya 95–98), desktop **100**. (Marquee sempat ditambah lalu dihapus atas permintaan.) Sisa beban terbesar ada di proses React memuat halaman, bukan di animasinya.
 - Shader cuma jalan 60 fps kalau perangkatnya punya **GPU asli dan CPU ≥ 8 core**. Laptop lemah dan HP tetap 30 fps.
 
 ## Pertanyaan latihan
