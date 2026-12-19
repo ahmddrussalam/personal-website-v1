@@ -6,11 +6,12 @@ import { aboutStory, journey, principles } from "@/content/about";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   const locale = await getLocale();
-  return { title: dict.pages.about.title, description: dict.pages.about.intro, alternates: { canonical: `/${locale}/about` } };
+  return { title: dict.pages.about.title, description: dict.pages.about.intro, alternates: localeAlternates(locale, `/about`) };
 }
 
 export default async function AboutPage() {

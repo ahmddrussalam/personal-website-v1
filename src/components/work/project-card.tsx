@@ -11,7 +11,21 @@ import { pick } from "@/i18n/localized";
 const imageClass =
   "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]";
 
-export function ProjectCard({ project, locale, dict, index }: { project: Project; locale: Locale; dict: Dictionary; index: number }) {
+export function ProjectCard({
+  project,
+  locale,
+  dict,
+  index,
+  headingLevel = "h3",
+}: {
+  project: Project;
+  locale: Locale;
+  dict: Dictionary;
+  index: number;
+  /** h3 under a section heading (home), h2 directly under the page title (/work). */
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   const t = dict.home.work;
   const reversed = index % 2 === 1;
   const caseStudy = `/${locale}/work/${project.slug}`;
@@ -61,11 +75,11 @@ export function ProjectCard({ project, locale, dict, index }: { project: Project
             </>
           ) : null}
         </p>
-        <h3 className="font-serif text-5xl leading-none sm:text-6xl">
+        <Heading className="font-serif text-5xl leading-none sm:text-6xl">
           <Link href={caseStudy} transitionTypes={["nav-forward"]} className="transition-colors hover:text-accent">
             {project.name}
           </Link>
-        </h3>
+        </Heading>
         <p className="text-[17px] leading-relaxed text-ink-soft">{pick(project.summary, locale)}</p>
         {project.honesty ? (
           <p className="border-l border-accent pl-4 text-sm leading-relaxed text-muted">{pick(project.honesty, locale)}</p>

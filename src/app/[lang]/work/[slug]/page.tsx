@@ -11,6 +11,7 @@ import { projects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 /** Only the generated paths exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   return {
     title: found.project.name,
     description,
-    alternates: { canonical: `/${locale}/work/${slug}` },
+    alternates: localeAlternates(locale, `/work/${slug}`),
     openGraph: { title: found.project.name, description, images: [{ url: found.project.cover.src }] },
   };
 }

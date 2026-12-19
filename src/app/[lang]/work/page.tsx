@@ -7,11 +7,12 @@ import { experiments } from "@/content/experiments";
 import { featuredProjects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   const locale = await getLocale();
-  return { title: dict.pages.work.title, description: dict.pages.work.intro, alternates: { canonical: `/${locale}/work` } };
+  return { title: dict.pages.work.title, description: dict.pages.work.intro, alternates: localeAlternates(locale, `/work`) };
 }
 
 export default async function WorkPage() {
@@ -25,7 +26,7 @@ export default async function WorkPage() {
       <PageIntro eyebrow={t.featured} title={dict.pages.work.title} intro={dict.pages.work.intro} />
       <Container className="flex flex-col gap-24 pb-24 lg:gap-32 lg:pb-36">
         {featuredProjects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} locale={locale} dict={dict} index={i} />
+          <ProjectCard key={project.slug} project={project} locale={locale} dict={dict} index={i} headingLevel="h2" />
         ))}
       </Container>
       <section aria-labelledby="experiments-title" className="border-t border-line py-24 lg:py-32">

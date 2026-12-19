@@ -7,6 +7,7 @@ import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { formatDate } from "@/i18n/format";
 import { pick } from "@/i18n/localized";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 /** Only posts listed in src/content/devlog/index.ts exist. */
 export const dynamicParams = false;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/devlog/[sl
   return {
     title: pick(post.title, locale),
     description: pick(post.summary, locale),
-    alternates: { canonical: `/${locale}/devlog/${slug}` },
+    alternates: localeAlternates(locale, `/devlog/${slug}`),
     openGraph: { type: "article", publishedTime: post.date, title: pick(post.title, locale), description: pick(post.summary, locale) },
   };
 }

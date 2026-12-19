@@ -10,6 +10,7 @@ import { useEffect, useRef } from "react";
  * - 30 fps: the water moves slowly, so more frames would only cost battery
  * - pauses when the hero is off screen or the tab is hidden
  * - with reduced motion: one still frame, no loop
+ * - starts only once the browser is idle, so it never competes with the first paint
  * If WebGL is missing, the canvas stays hidden and the CSS glow behind it remains.
  */
 
@@ -85,7 +86,37 @@ export function OceanShader() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
+    let cleanup: (() => void) | undefined;
+    const begin = () => {
+      cleanup = start(canvasRef.current);
+    };
+    // Wait for an idle moment (max 1.5 s) before compiling the shader.
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(begin, { timeout: 1500 });
+      return () => {
+        window.cancelIdleCallback(id);
+        cleanup?.();
+      };
+    }
+    const id = setTimeout(begin, 300);
+    return () => {
+      clearTimeout(id);
+      cleanup?.();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-1000 data-[ready=true]:opacity-100"
+    />
+  );
+}
+
+/** Sets up WebGL and the render loop. Returns a cleanup function. */
+function start(canvas: HTMLCanvasElement | null): (() => void) | undefined {
+  {
     const gl = canvas?.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!canvas || !gl) return;
 
@@ -204,13 +235,5 @@ export function OceanShader() {
       window.removeEventListener("pointermove", onPointer);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-1000 data-[ready=true]:opacity-100"
-    />
-  );
+  }
 }

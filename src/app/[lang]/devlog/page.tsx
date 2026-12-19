@@ -5,11 +5,12 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { posts } from "@/content/devlog";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   const locale = await getLocale();
-  return { title: dict.pages.devlog.title, description: dict.pages.devlog.intro, alternates: { canonical: `/${locale}/devlog` } };
+  return { title: dict.pages.devlog.title, description: dict.pages.devlog.intro, alternates: localeAlternates(locale, `/devlog`) };
 }
 
 export default async function DevlogPage() {

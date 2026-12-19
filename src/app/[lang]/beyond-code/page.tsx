@@ -8,11 +8,12 @@ import { inspirations } from "@/content/inspirations";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
 import { PageTransition } from "@/components/motion/page-transition";
+import { localeAlternates } from "@/i18n/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   const locale = await getLocale();
-  return { title: dict.pages.beyondCode.title, description: dict.pages.beyondCode.intro, alternates: { canonical: `/${locale}/beyond-code` } };
+  return { title: dict.pages.beyondCode.title, description: dict.pages.beyondCode.intro, alternates: localeAlternates(locale, `/beyond-code`) };
 }
 
 function Heading({ id, title, intro }: { id: string; title: string; intro?: string }) {

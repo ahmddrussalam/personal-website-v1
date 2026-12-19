@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import "../globals.css";
+import { localeAlternates } from "@/i18n/alternates";
 
 const serif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -34,10 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: dict.meta.title, template: `%s — ${site.name}` },
     description: dict.meta.description,
     authors: [{ name: site.name, url: site.url }],
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", id: "/id", "x-default": "/en" },
-    },
+    alternates: localeAlternates(locale),
     openGraph: {
       type: "website",
       siteName: site.name,
