@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" role="img" aria-label="Photo coming soon">
+  <rect width="340" height="340" fill="#84563c"/>
+  <circle cx="170" cy="135" r="55" fill="#f5deb3" opacity="0.85"/>
+  <path d="M65 300c10-60 55-95 105-95s95 35 105 95z" fill="#f5deb3" opacity="0.85"/>
+  <text x="170" y="326" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" fill="#fff">Photo coming soon</text>
+</svg>
