@@ -1,4 +1,10 @@
+import { AboutSection } from "@/components/home/about-section";
+import { ChallengeSection } from "@/components/home/challenge-section";
+import { ContactSection } from "@/components/home/contact-section";
 import { Hero } from "@/components/home/hero";
+import { SkillsSection } from "@/components/home/skills-section";
+import { WorkSection } from "@/components/home/work-section";
+import { WorkflowSection } from "@/components/home/workflow-section";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 
 export default async function HomePage() {
@@ -8,9 +14,13 @@ export default async function HomePage() {
   return (
     <>
       <Hero locale={locale} dict={dict} />
-      {/* Milestone 2 adds: Selected Work, 5 Apps Challenge, About, Workflow, Skills, Devlog, Contact. */}
-      <div id="workflow" />
-      <div id="contact" />
+      <WorkSection locale={locale} dict={dict} />
+      <ChallengeSection locale={locale} dict={dict} />
+      <AboutSection locale={locale} dict={dict} />
+      <WorkflowSection locale={locale} dict={dict} />
+      <SkillsSection locale={locale} dict={dict} />
+      {/* The latest devlog entries join here in milestone 4, once posts exist. */}
+      <ContactSection dict={dict} />
     </>
   );
 }

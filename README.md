@@ -31,7 +31,7 @@ src/
 ├─ components/home/     Home page sections
 ├─ components/ui/       Small shared pieces (Container, PageIntro)
 ├─ config/              site.ts (name, email, socials), nav.ts (menu)
-├─ content/             Data you edit by hand (e.g. challenge.ts)
+├─ content/             Data you edit by hand: projects, workflow, skills, challenge
 ├─ i18n/                Locale config + en.json / id.json dictionaries
 └─ proxy.ts             Redirects "/" to the visitor's language
 docs/notes/             What each milestone built, and why
@@ -44,7 +44,10 @@ docs/notes/             What each milestone built, and why
 | Name, email, social links | `src/config/site.ts` |
 | Menu items | `src/config/nav.ts` + the `nav` keys in both dictionaries |
 | Any text on the site | `src/i18n/dictionaries/en.json` and `id.json` (keep the keys identical) |
-| 5 Apps Challenge progress | `src/content/challenge.ts` |
+| Projects (cards, links, screenshots) | `src/content/projects.ts` — set `challenge: true` to count an app toward the 5 Apps Challenge |
+| "How I work" steps | `src/content/workflow.ts` |
+| Skills | `src/content/skills.ts` |
+| Contact form id | `formspreeId` in `src/config/site.ts` |
 | Colors | the variables at the top of `src/app/globals.css` |
 
 ## Deployment

@@ -1,18 +1,11 @@
-/**
- * The 5 Apps Challenge: five useful apps before university.
- * Add an app here when it ships; the progress bar updates itself.
- */
-export type ChallengeApp = {
-  slug: string;
-  name: string;
-  status: "shipped" | "building" | "planned";
-};
+import { projects } from "./projects";
 
+/**
+ * The 5 Apps Challenge: five useful apps of my own before university.
+ * An app counts when its project has `challenge: true` in projects.ts.
+ */
 export const challengeTotal = 5;
 
-export const challengeApps: ChallengeApp[] = [
-  { slug: "myzflow", name: "MyzFlow", status: "shipped" },
-];
-
-export const shippedCount = challengeApps.filter((app) => app.status === "shipped").length;
-export const latestApp = challengeApps.filter((app) => app.status === "shipped").at(-1);
+export const challengeApps = projects.filter((p) => p.challenge);
+export const shippedCount = challengeApps.length;
+export const latestApp = challengeApps.at(-1);

@@ -39,10 +39,22 @@
   },
   "pages": {
     "inProgress": "Halaman ini lagi dibangun. Mampir lagi nanti ya.",
-    "work": { "title": "Karya", "intro": "Project yang udah aku bangun, fungsinya apa, dan apa yang aku pelajari." },
-    "about": { "title": "Tentang", "intro": "Siapa aku, gimana aku mulai ngoding, dan mau ke mana." },
-    "devlog": { "title": "Devlog", "intro": "Catatan singkat soal apa yang lagi aku pelajari, selangkah demi selangkah." },
-    "beyondCode": { "title": "Di Luar Kode", "intro": "Foto, tempat, dan orang-orang yang bikin aku terus jalan." }
+    "work": {
+      "title": "Karya",
+      "intro": "Project yang udah aku bangun, fungsinya apa, dan apa yang aku pelajari."
+    },
+    "about": {
+      "title": "Tentang",
+      "intro": "Siapa aku, gimana aku mulai ngoding, dan mau ke mana."
+    },
+    "devlog": {
+      "title": "Devlog",
+      "intro": "Catatan singkat soal apa yang lagi aku pelajari, selangkah demi selangkah."
+    },
+    "beyondCode": {
+      "title": "Di Luar Kode",
+      "intro": "Foto, tempat, dan orang-orang yang bikin aku terus jalan."
+    }
   },
   "footer": {
     "tagline": "Dibangun oleh Ahmad Darussalam, satu commit demi satu commit.",
@@ -54,5 +66,67 @@
     "title": "Halamannya nyasar nih.",
     "body": "Mungkin link-nya udah lama, atau halamannya belum ada.",
     "home": "Balik ke beranda"
+  },
+  "home": {
+    "work": {
+      "label": "Karya pilihan",
+      "title": "Yang udah aku bangun",
+      "all": "Semua project",
+      "live": "Demo live",
+      "code": "Kode sumber",
+      "caseStudy": "Baca studi kasusnya",
+      "challengeBadge": "Tantangan 5 Aplikasi",
+      "stack": "Teknologi"
+    },
+    "challenge": {
+      "label": "Tantangan 5 Aplikasi",
+      "title": "Lima aplikasi berguna sebelum kuliah.",
+      "body": "Aku lagi bikin lima aplikasi buatanku sendiri yang nyelesain masalah nyata, buat portofolio daftar kuliah dan buat buktiin ke diriku sendiri kalau aku bisa nyelesain apa yang aku mulai. Project bootcamp nggak dihitung.",
+      "shipped": "Selesai",
+      "next": "Aplikasi berikutnya",
+      "planned": "Ide lagi dimatangin"
+    },
+    "about": {
+      "label": "Tentang",
+      "title": "Kebanyakan belajar sendiri, selalu penasaran.",
+      "p1": "Aku mulai penasaran bikin aplikasi dan website sendiri sejak SMA. Bootcamp 6 bulan ngasih aku struktur; 80% sisanya datang dari bikin sesuatu, ngerusakin, terus nyari jawabannya sendiri.",
+      "p2": "Sekarang aku kerja fisik full-time, dan sisa waktunya aku pakai buat ngoding, matematika, dan bahasa Inggris, persiapan kuliah Ilmu Komputer di luar negeri. Aku sering diremehin, jadi aku belajar buat terus jalan. Perubahan datang dari dalam diri.",
+      "more": "Kenalan lebih jauh"
+    },
+    "workflow": {
+      "label": "Cara kerja",
+      "title": "Aku ngoding bareng AI, dan aku tanggung jawab atas tiap baris yang aku rilis.",
+      "intro": "AI nulis banyak kode buatku. Tugasku memahami masalahnya, ngecek hasil AI, nge-test, dan bertanggung jawab atasnya. Ini prosesnya, lengkap dengan bukti dari project nyata.",
+      "proof": "Bukti"
+    },
+    "skills": {
+      "label": "Skill & tool",
+      "title": "Yang beneran aku pakai.",
+      "intro": "Tanpa bar skill, tanpa persen. Cuma pengelompokan yang jujur.",
+      "next": "Lagi dipelajari"
+    },
+    "contact": {
+      "label": "Kontak",
+      "title": "Yuk bikin sesuatu.",
+      "body": "Terbuka buat posisi junior, magang, dan kerja freelance. Atau sekadar nyapa juga boleh. Semua pesan aku baca.",
+      "or": "Lebih suka email?"
+    }
+  },
+  "form": {
+    "name": "Nama",
+    "email": "Email",
+    "message": "Pesan",
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "honeypot": "Biarkan kolom ini kosong",
+    "success": "Makasih! Pesanmu udah terkirim. Aku bakal balas ke emailmu secepatnya.",
+    "error": "Ada yang salah dan pesanmu belum terkirim. Coba lagi ya, atau langsung email aku.",
+    "invalid": "Tolong perbaiki kolom yang ditandai.",
+    "errors": {
+      "name": "Tulis namamu (minimal 2 karakter).",
+      "email": "Tulis alamat email yang valid.",
+      "message": "Tulis pesan minimal 10 karakter.",
+      "tooLong": "Ini kepanjangan."
+    }
   }
 }
