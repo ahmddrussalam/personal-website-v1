@@ -14,7 +14,7 @@ export function SkillsSection({ locale, dict }: Props) {
       <SectionHeader id="skills-title" index="05" label={t.label} title={t.title} intro={t.intro} />
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
         {skillGroups.map((group) => (
-          <div key={group.id} className="flex flex-col gap-4 border-t border-line pt-6 lg:col-span-4">
+          <div key={group.id} className="reveal flex flex-col gap-4 border-t border-line pt-6 lg:col-span-4">
             <h3 className="font-serif text-3xl">{pick(group.title, locale)}</h3>
             <p className="text-sm text-muted">{pick(group.note, locale)}</p>
             <ul className="flex flex-wrap gap-2 pt-1">

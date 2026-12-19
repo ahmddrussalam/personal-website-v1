@@ -7,6 +7,7 @@ import { photos, placeholderRatios } from "@/content/gallery";
 import { inspirations } from "@/content/inspirations";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
@@ -29,6 +30,7 @@ export default async function BeyondCodePage() {
   const t = dict.beyond;
 
   return (
+    <PageTransition>
     <>
       <PageIntro title={dict.pages.beyondCode.title} intro={dict.pages.beyondCode.intro} />
 
@@ -44,7 +46,7 @@ export default async function BeyondCodePage() {
           <Heading id="inspirations-title" title={t.inspirations} intro={t.inspirationsIntro} />
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {inspirations.map((person) => (
-              <li key={person.name} className="flex flex-col gap-4 rounded-md border border-line bg-surface p-6 sm:p-7">
+              <li key={person.name} className="reveal flex flex-col gap-4 rounded-md border border-line bg-surface p-6 sm:p-7">
                 <div className="flex flex-col gap-1">
                   <h3 className="font-serif text-3xl">{person.name}</h3>
                   <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">{pick(person.who, locale)}</p>
@@ -76,5 +78,6 @@ export default async function BeyondCodePage() {
         </Container>
       </section>
     </>
+    </PageTransition>
   );
 }

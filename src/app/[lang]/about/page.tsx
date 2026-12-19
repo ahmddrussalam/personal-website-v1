@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { aboutStory, journey, principles } from "@/content/about";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
@@ -18,6 +19,7 @@ export default async function AboutPage() {
   const t = dict.aboutPage;
 
   return (
+    <PageTransition>
     <>
       <PageIntro title={dict.pages.about.title} intro={dict.pages.about.intro} />
 
@@ -39,7 +41,7 @@ export default async function AboutPage() {
       <section aria-labelledby="journey-title" className="border-t border-line py-24 lg:py-32">
         <Container className="flex flex-col gap-10">
           <h2 id="journey-title" className="font-serif text-[clamp(2.25rem,5vw,3.75rem)] leading-none">{t.journey}</h2>
-          <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="reveal grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {journey.map((step, i) => (
               <li key={step.label.en} className="flex flex-col gap-3 bg-bg p-6">
                 <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
@@ -56,7 +58,7 @@ export default async function AboutPage() {
           <h2 id="principles-title" className="font-serif text-[clamp(2.25rem,5vw,3.75rem)] leading-none">{t.principles}</h2>
           <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {principles.map((item) => (
-              <li key={item.title.en} className="flex flex-col gap-3 border-t border-line pt-6">
+              <li key={item.title.en} className="reveal flex flex-col gap-3 border-t border-line pt-6">
                 <h3 className="font-serif text-3xl">{pick(item.title, locale)}</h3>
                 <p className="leading-relaxed text-ink-soft">{pick(item.body, locale)}</p>
               </li>
@@ -75,5 +77,6 @@ export default async function AboutPage() {
         </Container>
       </section>
     </>
+    </PageTransition>
   );
 }

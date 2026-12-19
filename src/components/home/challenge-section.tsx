@@ -14,7 +14,7 @@ export function ChallengeSection({ locale, dict }: Props) {
   return (
     <Section id="challenge" aria-labelledby="challenge-title">
       <SectionHeader id="challenge-title" index="02" label={t.label} title={t.title} intro={t.body} />
-      <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <ol className="reveal grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {slots.map((app, i) => {
           const number = String(i + 1).padStart(2, "0");
           return app ? (

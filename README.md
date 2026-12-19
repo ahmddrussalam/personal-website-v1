@@ -12,6 +12,7 @@ The original HTML/CSS version (v1) lives in git history at commit `9a8152d`.
 - Theme (dark default / light) applied by an inline script before first paint — no theme library
 - Fonts via `next/font`: Instrument Serif, Instrument Sans, JetBrains Mono
 - Devlog posts in MDX via `@next/mdx` (styles in `src/mdx-components.tsx`)
+- Motion: a hand-written WebGL shader (hero), Lenis smooth scroll, CSS scroll-driven reveals, React `<ViewTransition>` page transitions. All of it is off with reduced motion
 
 ## Getting started
 
@@ -31,6 +32,7 @@ src/
 ├─ components/layout/   Header, footer, mobile menu, theme toggle, language switch
 ├─ components/home/     Home page sections
 ├─ components/ui/       Small shared pieces (Container, PageIntro)
+├─ components/motion/   Ocean shader, smooth scroll, cursor, magnetic, page transitions
 ├─ config/              site.ts (name, email, socials), nav.ts (menu)
 ├─ content/             Data you edit by hand: projects, workflow, skills, challenge
 ├─ i18n/                Locale config + en.json / id.json dictionaries

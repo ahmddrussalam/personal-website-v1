@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { posts } from "@/content/devlog";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
@@ -16,6 +17,7 @@ export default async function DevlogPage() {
   const dict = await getDictionary();
 
   return (
+    <PageTransition>
     <>
       <PageIntro title={dict.pages.devlog.title} intro={dict.pages.devlog.intro} />
       <Container className="pb-24 lg:pb-36">
@@ -26,5 +28,6 @@ export default async function DevlogPage() {
         )}
       </Container>
     </>
+    </PageTransition>
   );
 }

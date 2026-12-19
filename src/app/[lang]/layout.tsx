@@ -3,6 +3,8 @@ import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/goo
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { Cursor } from "@/components/motion/cursor";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { site } from "@/config/site";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
@@ -68,6 +70,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <ThemeScript />
       </head>
       <body id="top" className="flex min-h-dvh flex-col bg-bg text-ink">
+        <div className="intro" aria-hidden="true">
+          <span className="font-mono text-lg tracking-[0.02em]">
+            {site.handle}
+            <span className="text-accent">.</span>
+          </span>
+        </div>
         <a
           href="#main"
           className="sr-only z-50 rounded-full bg-ink px-5 py-3 text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -79,6 +87,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
         </main>
         <Footer dict={dict} />
+        <SmoothScroll />
+        <Cursor />
       </body>
     </html>
   );

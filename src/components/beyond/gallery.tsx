@@ -9,6 +9,11 @@ import { pick } from "@/i18n/localized";
 
 type Props = { photos: Photo[]; placeholders: string[]; locale: Locale; t: Dictionary["beyond"] };
 
+/** Locking the page also pauses smooth scrolling (Lenis autoToggle). */
+function lockPageScroll(lock: boolean) {
+  document.documentElement.style.overflow = lock ? "hidden" : "";
+}
+
 /**
  * Masonry grid (CSS columns) + a lightbox built on the native <dialog>.
  * Lightbox keys: ← → to move, Esc to close. On phones: swipe left or right.
@@ -37,6 +42,7 @@ export function Gallery({ photos, placeholders, locale, t }: Props) {
   const open = (i: number) => {
     setIndex(i);
     dialog.current?.showModal();
+    lockPageScroll(true);
   };
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length);
 
@@ -86,6 +92,7 @@ export function Gallery({ photos, placeholders, locale, t }: Props) {
       <dialog
         ref={dialog}
         onKeyDown={onKeyDown}
+        onClose={() => lockPageScroll(false)}
         aria-label={pick(photo.alt, locale)}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-ink backdrop:bg-black/60 open:flex open:flex-col"
       >

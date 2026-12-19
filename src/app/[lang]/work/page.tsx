@@ -6,6 +6,7 @@ import { ProjectCard } from "@/components/work/project-card";
 import { experiments } from "@/content/experiments";
 import { featuredProjects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
@@ -19,6 +20,7 @@ export default async function WorkPage() {
   const t = dict.workPage;
 
   return (
+    <PageTransition>
     <>
       <PageIntro eyebrow={t.featured} title={dict.pages.work.title} intro={dict.pages.work.intro} />
       <Container className="flex flex-col gap-24 pb-24 lg:gap-32 lg:pb-36">
@@ -34,7 +36,7 @@ export default async function WorkPage() {
           </div>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {experiments.map((item) => (
-              <li key={item.name}>
+              <li key={item.name} className="reveal">
                 <ExperimentCard item={item} locale={locale} dict={dict} />
               </li>
             ))}
@@ -42,5 +44,6 @@ export default async function WorkPage() {
         </Container>
       </section>
     </>
+    </PageTransition>
   );
 }

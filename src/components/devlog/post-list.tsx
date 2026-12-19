@@ -12,7 +12,7 @@ export function PostList({ posts, locale, headingLevel = "h2" }: Props) {
   return (
     <ul className="flex flex-col border-t border-line">
       {posts.map((post) => (
-        <li key={post.slug} className="border-b border-line">
+        <li key={post.slug} className="reveal border-b border-line">
           <Link
             href={`/${locale}/devlog/${post.slug}`}
             className="group grid grid-cols-1 gap-3 py-8 lg:grid-cols-12 lg:gap-6"

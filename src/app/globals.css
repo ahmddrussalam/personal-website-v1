@@ -19,6 +19,8 @@
   --accent: #8fc1e8;
   --accent-ink: #070b12;
   --glow: rgba(46, 111, 158, 0.3);
+  --ocean-deep: #0d2a45;
+  --ocean-light: #8fc1e8;
 }
 
 [data-theme="light"] {
@@ -34,6 +36,8 @@
   --accent: #1f5e8c;
   --accent-ink: #f4f2ee;
   --glow: rgba(31, 94, 140, 0.12);
+  --ocean-deep: #c9d8e4;
+  --ocean-light: #1f5e8c;
 }
 
 @theme inline {
@@ -94,7 +98,167 @@
     border-color 0.3s ease;
 }
 
+/* ───────────────────────── Motion ─────────────────────────
+ * Every animation below is off when the visitor asks for reduced motion
+ * (see the block at the end of this file).
+ */
+
+/* Hero text rises in on load. --d staggers the lines. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+/* On the first visit the intro plays first, so the hero waits for it. */
+[data-intro] .rise {
+  animation-delay: calc(0.75s + var(--d, 0) * 90ms);
+}
+
+/* Intro: the handle appears, then the curtain fades. First visit per session only. */
+.intro {
+  display: none;
+}
+[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  pointer-events: none;
+  animation: intro-out 0.35s ease-in 0.7s both;
+}
+[data-intro] .intro span {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Reveal on scroll, driven by CSS alone. Browsers without scroll-driven
+ * animations show the content right away. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+/* Cursor ring (desktop only, see cursor.tsx). */
+.cursor-ring {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 999px;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    width 0.25s ease,
+    height 0.25s ease,
+    margin 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+.cursor-ring[data-state="hover"] {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -1.75rem 0 0 -1.75rem;
+  border-color: var(--accent);
+}
+.cursor-ring[data-state="label"] {
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: -2.75rem 0 0 -2.75rem;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.cursor-ring[data-state="label"]::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+
+/* Page transitions (React <ViewTransition>, see page-transition.tsx). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-out) {
+  animation: 160ms ease-in both fade-out;
+}
+::view-transition-new(.page-in) {
+  animation: 380ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both page-rise;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .rise,
+  [data-intro] .rise {
+    animation: none;
+  }
+  [data-intro] .intro {
+    display: none;
+  }
   *,
   *::before,
   *::after {

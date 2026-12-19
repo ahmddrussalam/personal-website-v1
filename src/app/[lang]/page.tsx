@@ -7,12 +7,14 @@ import { SkillsSection } from "@/components/home/skills-section";
 import { WorkSection } from "@/components/home/work-section";
 import { WorkflowSection } from "@/components/home/workflow-section";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export default async function HomePage() {
   const locale = await getLocale();
   const dict = await getDictionary();
 
   return (
+    <PageTransition>
     <>
       <Hero locale={locale} dict={dict} />
       <WorkSection locale={locale} dict={dict} />
@@ -23,5 +25,6 @@ export default async function HomePage() {
       <DevlogSection locale={locale} dict={dict} />
       <ContactSection dict={dict} />
     </>
+    </PageTransition>
   );
 }

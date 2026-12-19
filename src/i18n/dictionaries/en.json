@@ -75,7 +75,8 @@
       "code": "Source code",
       "caseStudy": "Read the case study",
       "challengeBadge": "5 Apps Challenge",
-      "stack": "Tech stack"
+      "stack": "Tech stack",
+      "view": "View"
     },
     "challenge": {
       "label": "The 5 Apps Challenge",

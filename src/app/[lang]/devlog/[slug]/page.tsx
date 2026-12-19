@@ -6,6 +6,7 @@ import { loadPost, posts } from "@/content/devlog";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { formatDate } from "@/i18n/format";
 import { pick } from "@/i18n/localized";
+import { PageTransition } from "@/components/motion/page-transition";
 
 /** Only posts listed in src/content/devlog/index.ts exist. */
 export const dynamicParams = false;
@@ -36,6 +37,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/devlog/[sl
   const Body = await loadPost(slug, locale);
 
   return (
+    <PageTransition>
     <article>
       <Container className="flex flex-col gap-8 pt-12 pb-10 sm:pt-16 lg:pt-20">
         <Link href={`/${locale}/devlog`} className="inline-flex min-h-11 w-fit items-center gap-2 font-mono text-xs tracking-[0.1em] text-muted uppercase hover:text-ink">
@@ -58,5 +60,6 @@ export default async function PostPage({ params }: PageProps<"/[lang]/devlog/[sl
         </div>
       </Container>
     </article>
+    </PageTransition>
   );
 }

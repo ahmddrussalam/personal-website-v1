@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Container } from "@/components/ui/container";
 import { CaseSectionBlock } from "@/components/work/case-section";
@@ -9,6 +10,7 @@ import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { pick } from "@/i18n/localized";
+import { PageTransition } from "@/components/motion/page-transition";
 
 /** Only the generated paths exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -56,6 +58,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
   ];
 
   return (
+    <PageTransition>
     <article>
       <Container className="flex flex-col gap-10 pt-12 pb-16 sm:pt-16 lg:pt-20">
         <Link href={`/${locale}/work`} className="inline-flex min-h-11 w-fit items-center gap-2 font-mono text-xs tracking-[0.1em] text-muted uppercase hover:text-ink">
@@ -86,6 +89,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
       </Container>
 
       <Container>
+        <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
         <div className="overflow-hidden rounded-md border border-line bg-surface">
           <Image
             src={project.cover.src}
@@ -107,6 +111,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
             />
           ) : null}
         </div>
+        </ViewTransition>
       </Container>
 
       <Container className="flex flex-col gap-20 py-24 lg:gap-28 lg:py-32">
@@ -149,5 +154,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </Link>
       ) : null}
     </article>
+    </PageTransition>
   );
 }

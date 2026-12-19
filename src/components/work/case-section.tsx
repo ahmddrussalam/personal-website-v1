@@ -13,7 +13,7 @@ export function CaseSectionBlock({ section, index, locale, dict }: Props) {
   const headingId = `cs-${section.id}`;
 
   return (
-    <section aria-labelledby={headingId} className="grid grid-cols-1 gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-6">
+    <section aria-labelledby={headingId} className="reveal grid grid-cols-1 gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-4">
         <p className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</p>
         <h2 id={headingId} className="mt-3 font-serif text-4xl leading-tight lg:sticky lg:top-28">{title}</h2>

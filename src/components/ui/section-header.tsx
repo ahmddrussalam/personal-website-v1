@@ -3,7 +3,7 @@ type Props = { index: string; label: string; title: string; intro?: string; id: 
 /** Numbered section heading: "01 — Selected work" above a large serif title. */
 export function SectionHeader({ index, label, title, intro, id }: Props) {
   return (
-    <div className="flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:gap-6">
+    <div className="reveal flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:gap-6">
       <p className="font-mono text-xs tracking-[0.12em] text-muted uppercase lg:col-span-3 lg:pt-4">
         <span className="text-accent">{index}</span> — {label}
       </p>
