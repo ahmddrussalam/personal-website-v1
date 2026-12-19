@@ -15,6 +15,8 @@ export function LanguageSwitch({ locale, label, switchTo, className = "" }: Prop
   return (
     <Link
       href={target}
+      // No prefetch: the switch is rarely used, and prefetching a 404 page loops in Next 16.
+      prefetch={false}
       hrefLang={other}
       lang={other}
       onClick={() => {

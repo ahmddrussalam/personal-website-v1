@@ -128,5 +128,18 @@
       "message": "Tulis pesan minimal 10 karakter.",
       "tooLong": "Ini kepanjangan."
     }
+  },
+  "workPage": {
+    "featured": "Unggulan",
+    "experiments": "Eksperimen awal",
+    "experimentsIntro": "Titik awalku: project kecil yang ngajarin dasar-dasarnya.",
+    "back": "Semua karya",
+    "role": "Peran",
+    "stack": "Teknologi",
+    "status": "Status",
+    "links": "Link",
+    "gallery": "Tampilan",
+    "next": "Project berikutnya",
+    "noLive": "Hanya kode"
   }
 }

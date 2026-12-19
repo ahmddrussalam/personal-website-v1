@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Every page is static, so the site does not use Cache Components.
+  // That keeps `dynamicParams = false` available, which makes unknown URLs return a real 404.
   turbopack: {
     rules: {
       "*.css": {

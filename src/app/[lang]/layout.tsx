@@ -17,6 +17,9 @@ const serif = Instrument_Serif({
 const sans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], weight: ["400", "500"] });
 
+/** Only the generated paths exist; anything else is a 404. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

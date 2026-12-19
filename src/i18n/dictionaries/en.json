@@ -128,5 +128,18 @@
       "message": "Please write a message of at least 10 characters.",
       "tooLong": "This is too long."
     }
+  },
+  "workPage": {
+    "featured": "Featured",
+    "experiments": "Early experiments",
+    "experimentsIntro": "Where I started: small projects that taught me the basics.",
+    "back": "All work",
+    "role": "Role",
+    "stack": "Stack",
+    "status": "Status",
+    "links": "Links",
+    "gallery": "Screens",
+    "next": "Next project",
+    "noLive": "Code only"
   }
 }
