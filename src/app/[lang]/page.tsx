@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/home/about-section";
 import { ChallengeSection } from "@/components/home/challenge-section";
 import { ContactSection } from "@/components/home/contact-section";
+import { DevlogSection } from "@/components/home/devlog-section";
 import { Hero } from "@/components/home/hero";
 import { SkillsSection } from "@/components/home/skills-section";
 import { WorkSection } from "@/components/home/work-section";
@@ -19,7 +20,7 @@ export default async function HomePage() {
       <AboutSection locale={locale} dict={dict} />
       <WorkflowSection locale={locale} dict={dict} />
       <SkillsSection locale={locale} dict={dict} />
-      {/* The latest devlog entries join here in milestone 4, once posts exist. */}
+      <DevlogSection locale={locale} dict={dict} />
       <ContactSection dict={dict} />
     </>
   );

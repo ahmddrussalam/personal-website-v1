@@ -12,7 +12,7 @@ export function ContactSection({ dict }: Props) {
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-6">
         <div className="flex flex-col gap-6 lg:col-span-5">
           <p className="font-mono text-xs tracking-[0.12em] text-muted uppercase">
-            <span className="text-accent">06</span> — {t.label}
+            <span className="text-accent">07</span> — {t.label}
           </p>
           <h2 id="contact-title" className="font-serif text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.015em]">
             {t.title}

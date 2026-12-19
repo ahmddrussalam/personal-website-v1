@@ -11,6 +11,7 @@ The original HTML/CSS version (v1) lives in git history at commit `9a8152d`.
 - Built-in Next.js i18n: `/en` and `/id` routes with JSON dictionaries — no i18n library
 - Theme (dark default / light) applied by an inline script before first paint — no theme library
 - Fonts via `next/font`: Instrument Serif, Instrument Sans, JetBrains Mono
+- Devlog posts in MDX via `@next/mdx` (styles in `src/mdx-components.tsx`)
 
 ## Getting started
 
@@ -48,6 +49,10 @@ docs/notes/             What each milestone built, and why
 | "How I work" steps | `src/content/workflow.ts` |
 | Skills | `src/content/skills.ts` |
 | Contact form id | `formspreeId` in `src/config/site.ts` |
+| Devlog posts | `src/content/devlog/<slug>/en.mdx` + `id.mdx`, then register in `src/content/devlog/index.ts` |
+| Gallery photos | put files in `public/images/gallery/`, list them in `src/content/gallery.ts` |
+| Inspirations | `src/content/inspirations.ts` |
+| About page story, journey, principles | `src/content/about.ts` |
 | Colors | the variables at the top of `src/app/globals.css` |
 
 ## Deployment

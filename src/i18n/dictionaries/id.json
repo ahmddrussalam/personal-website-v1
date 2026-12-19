@@ -38,7 +38,6 @@
     "latestDescription": "aplikasi toko & keuangan"
   },
   "pages": {
-    "inProgress": "Halaman ini lagi dibangun. Mampir lagi nanti ya.",
     "work": {
       "title": "Karya",
       "intro": "Project yang udah aku bangun, fungsinya apa, dan apa yang aku pelajari."
@@ -141,5 +140,35 @@
     "gallery": "Tampilan",
     "next": "Project berikutnya",
     "noLive": "Hanya kode"
+  },
+  "devlog": {
+    "label": "Devlog",
+    "title": "Catatan dari proses membangun.",
+    "intro": "Tulisan singkat soal apa yang lagi aku pelajari, termasuk kesalahannya.",
+    "all": "Semua tulisan",
+    "back": "Semua tulisan",
+    "empty": "Tulisan pertama lagi disiapin.",
+    "published": "Terbit"
+  },
+  "aboutPage": {
+    "journey": "Perjalanan sejauh ini",
+    "principles": "Yang aku pegang",
+    "cta": "Mau kerja bareng?",
+    "ctaLink": "Hubungi aku",
+    "beyond": "Lihat sisi lain di luar kode"
+  },
+  "beyond": {
+    "gallery": "Galeri",
+    "galleryIntro": "Tempat dan momen yang sempat aku tangkap pakai kamera.",
+    "placeholder": "Foto segera hadir",
+    "inspirations": "Orang-orang yang bikin aku terus jalan",
+    "inspirationsIntro": "Pakai kata-kataku sendiri, bukan kutipan persis.",
+    "littleThings": "Beberapa hal kecil",
+    "open": "Buka foto",
+    "close": "Tutup",
+    "prev": "Foto sebelumnya",
+    "next": "Foto berikutnya",
+    "counter": "{current} dari {total}",
+    "source": "Kanal resmi"
   }
 }

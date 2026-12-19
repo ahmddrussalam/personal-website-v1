@@ -1,0 +1,34 @@
+While testing the case-study pages on this site, I opened a URL that shouldn't exist: `/en/work/nope`. The page correctly said "This page wandered off." But my test reported something else: **status 200**.
+
+## What a status code is
+
+Every time a browser asks a server for a page, the server answers with a number before anything else. Think of it as the first word of a reply:
+
+- `200`: here it is, all good.
+- `301` or `307`: it moved, go over there.
+- `404`: that doesn't exist.
+- `500`: I broke.
+
+People only see the page. But search engines, link checkers and analytics read the number. A missing page that answers `200` is called a **soft 404**: it looks like an error to people and like a real page to machines.
+
+## Why it happened
+
+The Next.js 16 starter turns on a feature called **Cache Components**. It sends the outer part of a page (the "shell") immediately, then streams the rest. That's great for pages with live data, because people see something fast.
+
+The catch: once the shell is sent, the status code is already fixed at `200`. When the page later discovers the project doesn't exist, it's too late to change it. Next.js adds a `noindex` tag so search engines skip it, but the status stays `200`. This is documented behaviour, not a bug.
+
+## The fix
+
+This site has no live data. Every page is built ahead of time. So the feature gave me nothing, and cost me correct status codes. I turned it off, then told the case-study route that only the projects it knows about exist:
+
+```ts
+export const dynamicParams = false;
+```
+
+Now `/en/work/nope` answers `404`.
+
+## What I took from it
+
+> A default in a template is someone else's decision. Understand it before you keep it.
+
+And: test what machines see, not just what people see.
