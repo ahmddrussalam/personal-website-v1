@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Ahmad Darussalam — Full-stack web developer",
+    "description": "Full-stack developer in progress. Shipping real apps while I learn, from the database to the details you click."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "workflow": "Workflow",
+    "devlog": "Devlog",
+    "beyondCode": "Beyond Code",
+    "contact": "Contact",
+    "main": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Baca dalam Bahasa Indonesia"
+  },
+  "hero": {
+    "eyebrow": "Full-stack web developer · Jambi, Indonesia",
+    "firstName": "Ahmad",
+    "lastName": "Darussalam",
+    "tagline": "Full-stack developer in progress. Shipping real apps while I learn, from the database to the details you click.",
+    "ctaWork": "See my work",
+    "ctaContact": "Get in touch",
+    "photo": "Photo coming soon",
+    "challenge": "The 5 Apps Challenge",
+    "challengeProgress": "{done} of {total} apps shipped",
+    "latest": "Latest:",
+    "latestDescription": "store & finance app"
+  },
+  "pages": {
+    "inProgress": "This page is being built. Check back soon.",
+    "work": { "title": "Work", "intro": "Projects I've built, what they do, and what I learned making them." },
+    "about": { "title": "About", "intro": "Who I am, how I got into code, and where I'm heading." },
+    "devlog": { "title": "Devlog", "intro": "Short notes on what I'm learning, one step at a time." },
+    "beyondCode": { "title": "Beyond Code", "intro": "Photos, places, and the people who keep me going." }
+  },
+  "footer": {
+    "tagline": "Built by Ahmad Darussalam, one commit at a time.",
+    "elsewhere": "Elsewhere",
+    "email": "Email",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "This page wandered off.",
+    "body": "The link might be old, or the page doesn't exist yet.",
+    "home": "Back home"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Ahmad Darussalam — Full-stack web developer",
+    "description": "Developer yang terus berkembang. Bikin aplikasi nyata sambil belajar, dari database sampai detail yang kamu klik."
+  },
+  "nav": {
+    "home": "Beranda",
+    "work": "Karya",
+    "about": "Tentang",
+    "workflow": "Cara Kerja",
+    "devlog": "Devlog",
+    "beyondCode": "Di Luar Kode",
+    "contact": "Kontak",
+    "main": "Utama",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "skip": "Langsung ke konten"
+  },
+  "theme": {
+    "toLight": "Ganti ke mode terang",
+    "toDark": "Ganti ke mode gelap"
+  },
+  "language": {
+    "label": "Bahasa",
+    "switchTo": "Read in English"
+  },
+  "hero": {
+    "eyebrow": "Full-stack web developer · Jambi, Indonesia",
+    "firstName": "Ahmad",
+    "lastName": "Darussalam",
+    "tagline": "Developer yang terus berkembang. Bikin aplikasi nyata sambil belajar, dari database sampai detail yang kamu klik.",
+    "ctaWork": "Lihat karyaku",
+    "ctaContact": "Hubungi aku",
+    "photo": "Foto segera hadir",
+    "challenge": "Tantangan 5 Aplikasi",
+    "challengeProgress": "{done} dari {total} aplikasi selesai",
+    "latest": "Terbaru:",
+    "latestDescription": "aplikasi toko & keuangan"
+  },
+  "pages": {
+    "inProgress": "Halaman ini lagi dibangun. Mampir lagi nanti ya.",
+    "work": { "title": "Karya", "intro": "Project yang udah aku bangun, fungsinya apa, dan apa yang aku pelajari." },
+    "about": { "title": "Tentang", "intro": "Siapa aku, gimana aku mulai ngoding, dan mau ke mana." },
+    "devlog": { "title": "Devlog", "intro": "Catatan singkat soal apa yang lagi aku pelajari, selangkah demi selangkah." },
+    "beyondCode": { "title": "Di Luar Kode", "intro": "Foto, tempat, dan orang-orang yang bikin aku terus jalan." }
+  },
+  "footer": {
+    "tagline": "Dibangun oleh Ahmad Darussalam, satu commit demi satu commit.",
+    "elsewhere": "Temukan aku",
+    "email": "Email",
+    "backToTop": "Kembali ke atas"
+  },
+  "notFound": {
+    "title": "Halamannya nyasar nih.",
+    "body": "Mungkin link-nya udah lama, atau halamannya belum ada.",
+    "home": "Balik ke beranda"
+  }
+}
