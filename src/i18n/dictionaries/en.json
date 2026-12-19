@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Ahmad Darussalam — Full-stack web developer",
+    "description": "Full-stack developer in progress. Shipping real apps while I learn, from the database to the details you click."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "workflow": "Workflow",
+    "devlog": "Devlog",
+    "beyondCode": "Beyond Code",
+    "contact": "Contact",
+    "main": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Baca dalam Bahasa Indonesia"
+  },
+  "hero": {
+    "eyebrow": "Full-stack web developer · Jambi, Indonesia",
+    "firstName": "Ahmad",
+    "lastName": "Darussalam",
+    "tagline": "Full-stack developer in progress. Shipping real apps while I learn, from the database to the details you click.",
+    "ctaWork": "See my work",
+    "ctaContact": "Get in touch",
+    "photo": "Photo coming soon",
+    "challenge": "The 5 Apps Challenge",
+    "challengeProgress": "{done} of {total} apps shipped",
+    "latest": "Latest:",
+    "latestDescription": "store & finance app"
+  },
+  "pages": {
+    "inProgress": "This page is being built. Check back soon.",
+    "work": {
+      "title": "Work",
+      "intro": "Projects I've built, what they do, and what I learned making them."
+    },
+    "about": {
+      "title": "About",
+      "intro": "Who I am, how I got into code, and where I'm heading."
+    },
+    "devlog": {
+      "title": "Devlog",
+      "intro": "Short notes on what I'm learning, one step at a time."
+    },
+    "beyondCode": {
+      "title": "Beyond Code",
+      "intro": "Photos, places, and the people who keep me going."
+    }
+  },
+  "footer": {
+    "tagline": "Built by Ahmad Darussalam, one commit at a time.",
+    "elsewhere": "Elsewhere",
+    "email": "Email",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "This page wandered off.",
+    "body": "The link might be old, or the page doesn't exist yet.",
+    "home": "Back home"
+  },
+  "home": {
+    "work": {
+      "label": "Selected work",
+      "title": "Things I've built",
+      "all": "All projects",
+      "live": "Live demo",
+      "code": "Source code",
+      "caseStudy": "Read the case study",
+      "challengeBadge": "5 Apps Challenge",
+      "stack": "Tech stack"
+    },
+    "challenge": {
+      "label": "The 5 Apps Challenge",
+      "title": "Five useful apps before university.",
+      "body": "I'm building five apps of my own that solve real problems, to put in my university application and to prove to myself I can finish what I start. Bootcamp projects don't count.",
+      "shipped": "Shipped",
+      "next": "Next app",
+      "planned": "Idea in progress"
+    },
+    "about": {
+      "label": "About",
+      "title": "Mostly self-taught, always curious.",
+      "p1": "I got curious about building my own apps and websites in high school. A 6-month bootcamp gave me structure; the other 80% came from building things, breaking them, and searching for answers on my own.",
+      "p2": "Today I work a full-time physical job and spend the rest of my time on code, math and English, preparing to study Computer Science abroad. I've been underestimated a lot, so I learned to keep going. Change comes from within.",
+      "more": "More about me"
+    },
+    "workflow": {
+      "label": "How I work",
+      "title": "I build with AI, and I own every line I ship.",
+      "intro": "AI writes a lot of my code. My job is to understand the problem, check what the AI produces, test it, and take responsibility for it. Here's the process, with proof from real projects.",
+      "proof": "Proof"
+    },
+    "skills": {
+      "label": "Skills & tools",
+      "title": "What I actually use.",
+      "intro": "No skill bars, no percentages. Just honest groups.",
+      "next": "Learning next"
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Let's build something.",
+      "body": "Open to junior roles, internships and freelance work. Or just say hi. I read every message.",
+      "or": "Prefer email?"
+    }
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "success": "Thanks! Your message is on its way. I'll reply to your email soon.",
+    "error": "Something went wrong and your message wasn't sent. Please try again, or email me directly.",
+    "invalid": "Please fix the highlighted fields.",
+    "errors": {
+      "name": "Please enter your name (at least 2 characters).",
+      "email": "Please enter a valid email address.",
+      "message": "Please write a message of at least 10 characters.",
+      "tooLong": "This is too long."
+    }
+  },
+  "workPage": {
+    "featured": "Featured",
+    "experiments": "Early experiments",
+    "experimentsIntro": "Where I started: small projects that taught me the basics.",
+    "back": "All work",
+    "role": "Role",
+    "stack": "Stack",
+    "status": "Status",
+    "links": "Links",
+    "gallery": "Screens",
+    "next": "Next project",
+    "noLive": "Code only"
+  }
+}

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every color in the UI comes from these variables,
+ * so the dark and light themes stay in one place.
+ * Dark is the default; [data-theme="light"] overrides it.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070b12;
+  --surface: #0e1622;
+  --surface-2: #131d2b;
+  --ink: #e9e6df;
+  --ink-soft: #c9cdd4;
+  --muted: #8a94a3;
+  --line: #1c2736;
+  --line-strong: #314055;
+  --accent: #8fc1e8;
+  --accent-ink: #070b12;
+  --glow: rgba(46, 111, 158, 0.3);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f2ee;
+  --surface: #e8e5de;
+  --surface-2: #dedad2;
+  --ink: #0c1b2a;
+  --ink-soft: #2f3b49;
+  --muted: #5a6573;
+  --line: #dcd8d0;
+  --line-strong: #bfbab0;
+  --accent: #1f5e8c;
+  --accent-ink: #f4f2ee;
+  --glow: rgba(31, 94, 140, 0.12);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchor targets clear the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Smooth theme change, but never on first paint (the class is added after load). */
+.theme-ready body,
+.theme-ready header {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
